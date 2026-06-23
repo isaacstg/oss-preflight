@@ -1,0 +1,89 @@
+{
+  "files_scanned": 4,
+  "findings": [
+    {
+      "check_id": "repo.license_missing",
+      "line": null,
+      "message": "Without a license, users do not have clear permission to use or contribute to the project.",
+      "path": null,
+      "recommendation": "Add an OSI-approved license such as MIT, Apache-2.0, or BSD-3-Clause.",
+      "severity": "high",
+      "title": "License is missing"
+    },
+    {
+      "check_id": "actions.write_all_permissions",
+      "line": null,
+      "message": "write-all gives the workflow broad repository permissions.",
+      "path": ".github/workflows/ci.yml",
+      "recommendation": "Use least-privilege permissions, usually `contents: read` by default.",
+      "severity": "high",
+      "title": "Workflow grants write-all permissions"
+    },
+    {
+      "check_id": "actions.pull_request_target",
+      "line": null,
+      "message": "pull_request_target can expose privileged tokens to untrusted pull request code if used carelessly.",
+      "path": ".github/workflows/ci.yml",
+      "recommendation": "Use pull_request when possible, or isolate checkout and script execution carefully.",
+      "severity": "high",
+      "title": "Workflow uses pull_request_target"
+    },
+    {
+      "check_id": "repo.security_policy_missing",
+      "line": null,
+      "message": "A security policy tells users how to report vulnerabilities safely.",
+      "path": null,
+      "recommendation": "Add SECURITY.md with a private reporting path and supported versions.",
+      "severity": "medium",
+      "title": "Security policy is missing"
+    },
+    {
+      "check_id": "repo.gitignore_missing",
+      "line": null,
+      "message": "Repositories without .gitignore are more likely to publish local caches, build outputs, or secrets.",
+      "path": null,
+      "recommendation": "Add .gitignore for local environments, caches, build outputs, and secret files.",
+      "severity": "medium",
+      "title": ".gitignore is missing"
+    },
+    {
+      "check_id": "actions.mutable_action_ref",
+      "line": 13,
+      "message": "Action reference @main can change without review.",
+      "path": ".github/workflows/ci.yml",
+      "recommendation": "Pin actions to a version tag or immutable commit SHA.",
+      "severity": "medium",
+      "title": "Action uses a mutable ref"
+    },
+    {
+      "check_id": "python.pickle_load",
+      "line": 4,
+      "message": "Loading pickle data can execute code if the file is untrusted.",
+      "path": "app.py",
+      "recommendation": "Load only trusted pickle files, or use a safer serialization format when possible.",
+      "severity": "medium",
+      "title": "pickle.load is used"
+    },
+    {
+      "check_id": "repo.contributing_missing",
+      "line": null,
+      "message": "A short contribution guide reduces friction for bug reports and pull requests.",
+      "path": null,
+      "recommendation": "Add CONTRIBUTING.md with setup, tests, and expected PR style.",
+      "severity": "low",
+      "title": "Contributing guide is missing"
+    },
+    {
+      "check_id": "python.unpinned_requirements",
+      "line": null,
+      "message": "2 requirements are not pinned, which can make installs less reproducible.",
+      "path": "requirements.txt",
+      "recommendation": "Pin runtime dependencies or document why flexible ranges are intentional.",
+      "severity": "low",
+      "title": "Unpinned Python requirements"
+    }
+  ],
+  "root": "tests/fixtures/unsafe-repo",
+  "score": 8,
+  "status": "publish with caution"
+}

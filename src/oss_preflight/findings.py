@@ -37,6 +37,13 @@ class ScanResult:
     files_scanned: int
 
     @property
+    def root_display(self) -> str:
+        try:
+            return self.root.relative_to(Path.cwd()).as_posix()
+        except ValueError:
+            return str(self.root)
+
+    @property
     def score(self) -> int:
         penalty = sum(SEVERITY_WEIGHT[finding.severity] for finding in self.findings)
         return max(0, 100 - penalty)

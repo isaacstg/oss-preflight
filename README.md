@@ -84,6 +84,13 @@ CRITICAL
   .env should not be published in a public repository.
 ```
 
+Example reports are available in:
+
+- [healthy-report.md](examples/healthy-report.md)
+- [unsafe-report.md](examples/unsafe-report.md)
+- [unsafe-report.json](examples/unsafe-report.json)
+- [unsafe-report.sarif](examples/unsafe-report.sarif)
+
 ## Project status
 
 OSS Preflight is early and intentionally conservative. It is not a replacement for dedicated secret scanning, dependency review, or security audits. It is a fast first pass for maintainers who want to catch obvious publication risks before a repo becomes public or before a release.

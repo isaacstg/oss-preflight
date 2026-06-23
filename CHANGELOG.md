@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.1.1
+
+- Add committed example reports for healthy and unsafe fixtures.
+- Display scan roots relative to the current directory when possible.
+
 ## v0.1.0
 
 - Add local repository scanner.

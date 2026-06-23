@@ -10,16 +10,20 @@ USES_PATTERN = re.compile(r"uses:\s*([^@\s]+)@([^\s#]+)")
 SHA_PATTERN = re.compile(r"^[a-f0-9]{40}$")
 
 
-def _workflow_files(root: Path) -> list[Path]:
+def _workflow_files(root: Path, config: ScanConfig) -> list[Path]:
     workflows = root / ".github" / "workflows"
     if not workflows.exists():
         return []
-    return sorted([*workflows.glob("*.yml"), *workflows.glob("*.yaml")])
+    return sorted(
+        path
+        for path in [*workflows.glob("*.yml"), *workflows.glob("*.yaml")]
+        if not config.is_excluded(path.relative_to(root))
+    )
 
 
 def check(root: Path, config: ScanConfig) -> list[Finding]:
     findings: list[Finding] = []
-    for path in _workflow_files(root):
+    for path in _workflow_files(root, config):
         rel = path.relative_to(root).as_posix()
         try:
             text = path.read_text(encoding="utf-8", errors="ignore")

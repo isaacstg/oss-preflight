@@ -43,6 +43,17 @@ Choose the failing threshold:
 PYTHONPATH=src python -m oss_preflight . --fail-on high
 ```
 
+Add a small `.oss-preflight.yml` when a repository has intentional fixtures or generated paths:
+
+```yaml
+exclude:
+  - tests/fixtures/unsafe-repo/*
+  - tests/fixtures/unsafe-repo/**/*
+
+ignore_checks:
+  - files.notebook_outputs
+```
+
 ## GitHub Action
 
 ```yaml

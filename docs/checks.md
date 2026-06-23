@@ -36,3 +36,20 @@ Values are never printed in full. Reports include a short SHA-256 fingerprint pr
 
 - large tracked files
 - notebooks with saved outputs
+
+## Configuration
+
+OSS Preflight reads `.oss-preflight.yml` from the scanned repository root when present.
+
+Supported keys:
+
+```yaml
+exclude:
+  - generated/*
+  - tests/fixtures/unsafe-repo/**/*
+
+ignore_checks:
+  - files.notebook_outputs
+```
+
+Use config sparingly. It is intended for documented fixtures, generated outputs, and known false positives.

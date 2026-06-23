@@ -6,6 +6,7 @@ import tempfile
 from pathlib import Path
 
 from oss_preflight.cli import main
+from oss_preflight.config import load_config
 from oss_preflight.reporters import json_report, sarif
 from oss_preflight.scanner import scan
 
@@ -64,10 +65,26 @@ def test_cli_writes_markdown_report():
         assert "OSS Preflight Report" in output.read_text(encoding="utf-8")
 
 
+def test_config_excludes_paths():
+    with tempfile.TemporaryDirectory() as directory:
+        root = Path(directory)
+        repo = unsafe_repo_with_runtime_secret(root)
+        (repo / ".oss-preflight.yml").write_text(
+            "exclude:\n  - .env\n  - .github/workflows/*\nignore_checks:\n  - python.pickle_load\n",
+            encoding="utf-8",
+        )
+        result = scan(repo, load_config(repo))
+        ids = {finding.check_id for finding in result.findings}
+        assert "secrets.sensitive_file" not in ids
+        assert "actions.write_all_permissions" not in ids
+        assert "python.pickle_load" not in ids
+
+
 if __name__ == "__main__":
     test_unsafe_fixture_reports_critical_findings()
     test_healthy_fixture_has_no_high_or_critical_findings()
     test_json_report_is_parseable()
     test_sarif_report_is_parseable()
     test_cli_writes_markdown_report()
+    test_config_excludes_paths()
     print("ok")

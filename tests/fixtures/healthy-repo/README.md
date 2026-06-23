@@ -1,3 +1,3 @@
 # Healthy Fixture
 
-Small healthy fixture for oss-preflight tests.
+Small healthy fixture for repo-preflight tests.

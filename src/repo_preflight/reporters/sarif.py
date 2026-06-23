@@ -39,7 +39,7 @@ def render(result: ScanResult) -> str:
         "version": "2.1.0",
         "runs": [
             {
-                "tool": {"driver": {"name": "oss-preflight", "informationUri": "https://github.com/isaacstg/oss-preflight", "rules": rules}},
+                "tool": {"driver": {"name": "repo-preflight", "informationUri": "https://github.com/isaacstg/repo-preflight", "rules": rules}},
                 "results": [_result(finding) for finding in result.sorted_findings],
             }
         ],

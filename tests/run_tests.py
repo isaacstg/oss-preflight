@@ -5,10 +5,10 @@ import shutil
 import tempfile
 from pathlib import Path
 
-from oss_preflight.cli import main
-from oss_preflight.config import load_config
-from oss_preflight.reporters import json_report, sarif
-from oss_preflight.scanner import scan
+from repo_preflight.cli import main
+from repo_preflight.config import load_config
+from repo_preflight.reporters import json_report, sarif
+from repo_preflight.scanner import scan
 
 ROOT = Path(__file__).parent
 
@@ -62,14 +62,14 @@ def test_cli_writes_markdown_report():
         output = Path(directory) / "report.md"
         code = main([str(repo), "--format", "markdown", "--output", str(output), "--fail-on", "info"])
         assert code == 1
-        assert "OSS Preflight Report" in output.read_text(encoding="utf-8")
+        assert "Repo Preflight Report" in output.read_text(encoding="utf-8")
 
 
 def test_config_excludes_paths():
     with tempfile.TemporaryDirectory() as directory:
         root = Path(directory)
         repo = unsafe_repo_with_runtime_secret(root)
-        (repo / ".oss-preflight.yml").write_text(
+        (repo / ".repo-preflight.yml").write_text(
             "exclude:\n  - .env\n  - .github/workflows/*\nignore_checks:\n  - python.pickle_load\n",
             encoding="utf-8",
         )

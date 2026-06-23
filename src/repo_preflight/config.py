@@ -53,7 +53,7 @@ def _read_list_config(path: Path) -> dict[str, list[str]]:
 
 
 def load_config(root: Path, explicit_path: Path | None = None, max_file_bytes: int = 1_000_000) -> ScanConfig:
-    config_path = explicit_path or root / ".oss-preflight.yml"
+    config_path = explicit_path or root / ".repo-preflight.yml"
     if not config_path.exists():
         return ScanConfig(max_file_bytes=max_file_bytes)
     sections = _read_list_config(config_path)

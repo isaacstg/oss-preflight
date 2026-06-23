@@ -1,8 +1,13 @@
 # Changelog
 
+## v0.3.0
+
+- Rename project, package, CLI, config file, and action branding to Repo Preflight.
+- Rename Python module and config file to match the Repo Preflight branding.
+
 ## v0.2.0
 
-- Add `.oss-preflight.yml` support for excluding paths and ignoring documented checks.
+- Add `.repo-preflight.yml` support for excluding paths and ignoring documented checks.
 - Add project-local config to exclude intentional unsafe fixtures from self-scans.
 
 ## v0.1.1

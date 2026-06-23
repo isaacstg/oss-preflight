@@ -1,8 +1,8 @@
-# OSS Preflight
+# Repo Preflight
 
-[![CI](https://github.com/isaacstg/oss-preflight/actions/workflows/ci.yml/badge.svg)](https://github.com/isaacstg/oss-preflight/actions/workflows/ci.yml)
+[![CI](https://github.com/isaacstg/repo-preflight/actions/workflows/ci.yml/badge.svg)](https://github.com/isaacstg/repo-preflight/actions/workflows/ci.yml)
 
-OSS Preflight is a small CLI and GitHub Action for checking whether a repository is ready to be published or maintained in the open.
+Repo Preflight is a small CLI and GitHub Action for checking whether a repository is ready to be published or maintained in the open.
 
 It looks for practical problems that often slip into early open source projects:
 
@@ -26,24 +26,24 @@ python -m pip install .
 ## Quick start
 
 ```bash
-PYTHONPATH=src python -m oss_preflight .
+PYTHONPATH=src python -m repo_preflight .
 ```
 
 Generate Markdown, JSON, or SARIF:
 
 ```bash
-PYTHONPATH=src python -m oss_preflight . --format markdown --output preflight.md
-PYTHONPATH=src python -m oss_preflight . --format json --output preflight.json
-PYTHONPATH=src python -m oss_preflight . --format sarif --output preflight.sarif
+PYTHONPATH=src python -m repo_preflight . --format markdown --output preflight.md
+PYTHONPATH=src python -m repo_preflight . --format json --output preflight.json
+PYTHONPATH=src python -m repo_preflight . --format sarif --output preflight.sarif
 ```
 
 Choose the failing threshold:
 
 ```bash
-PYTHONPATH=src python -m oss_preflight . --fail-on high
+PYTHONPATH=src python -m repo_preflight . --fail-on high
 ```
 
-Add a small `.oss-preflight.yml` when a repository has intentional fixtures or generated paths:
+Add a small `.repo-preflight.yml` when a repository has intentional fixtures or generated paths:
 
 ```yaml
 exclude:
@@ -57,7 +57,7 @@ ignore_checks:
 ## GitHub Action
 
 ```yaml
-name: OSS Preflight
+name: Repo Preflight
 
 on:
   pull_request:
@@ -73,10 +73,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: isaacstg/oss-preflight@v0.1.0
+      - uses: isaacstg/repo-preflight@v0.1.0
         with:
           fail-on: high
-          sarif-output: oss-preflight.sarif
+          sarif-output: repo-preflight.sarif
 ```
 
 ## Output
@@ -84,7 +84,7 @@ jobs:
 The default output is text:
 
 ```text
-OSS Preflight: /path/to/repo
+Repo Preflight: /path/to/repo
 
 Status: do not publish yet
 Score: 39/100
@@ -104,7 +104,7 @@ Example reports are available in:
 
 ## Project status
 
-OSS Preflight is early and intentionally conservative. It is not a replacement for dedicated secret scanning, dependency review, or security audits. It is a fast first pass for maintainers who want to catch obvious publication risks before a repo becomes public or before a release.
+Repo Preflight is early and intentionally conservative. It is not a replacement for dedicated secret scanning, dependency review, or security audits. It is a fast first pass for maintainers who want to catch obvious publication risks before a repo becomes public or before a release.
 
 ## License
 

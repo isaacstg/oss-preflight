@@ -1,6 +1,6 @@
 # Contributing
 
-Thanks for helping improve OSS Preflight.
+Thanks for helping improve Repo Preflight.
 
 Good first contributions:
 
@@ -19,5 +19,5 @@ PYTHONPATH=src python tests/run_tests.py
 Run the scanner against the project:
 
 ```bash
-PYTHONPATH=src python -m oss_preflight . --fail-on critical
+PYTHONPATH=src python -m repo_preflight . --fail-on critical
 ```

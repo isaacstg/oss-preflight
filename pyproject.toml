@@ -3,14 +3,14 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [project]
-name = "oss-preflight"
-version = "0.2.0"
-description = "Pre-publication safety checks for open source repositories."
+name = "repo-preflight"
+version = "0.3.0"
+description = "Pre-publication safety checks for repositories."
 readme = "README.md"
 requires-python = ">=3.10"
 license = "MIT"
 authors = [{ name = "Isaac", email = "50997746+isaacstg@users.noreply.github.com" }]
-keywords = ["open-source", "security", "cli", "github-actions", "preflight"]
+keywords = ["repository", "security", "cli", "github-actions", "preflight"]
 classifiers = [
   "Development Status :: 3 - Alpha",
   "Environment :: Console",
@@ -25,4 +25,4 @@ classifiers = [
 ]
 
 [project.scripts]
-oss-preflight = "oss_preflight.cli:main"
+repo-preflight = "repo_preflight.cli:main"

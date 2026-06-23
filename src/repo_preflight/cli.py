@@ -18,11 +18,11 @@ REPORTERS = {
 
 
 def build_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(prog="oss-preflight", description="Run pre-publication safety checks for an open source repository.")
+    parser = argparse.ArgumentParser(prog="repo-preflight", description="Run pre-publication safety checks for a repository.")
     parser.add_argument("path", nargs="?", default=".", type=Path, help="Repository path to scan.")
     parser.add_argument("--format", choices=sorted(REPORTERS), default="text", help="Output format.")
     parser.add_argument("--output", type=Path, help="Write report to a file instead of stdout.")
-    parser.add_argument("--config", type=Path, help="Optional .oss-preflight.yml config path.")
+    parser.add_argument("--config", type=Path, help="Optional .repo-preflight.yml config path.")
     parser.add_argument("--fail-on", choices=sorted(SEVERITY_ORDER, key=SEVERITY_ORDER.get), default="critical", help="Exit with code 1 when this severity or higher is found.")
     parser.add_argument("--max-file-bytes", type=int, default=1_000_000, help="Maximum text file size to inspect for line-based checks.")
     parser.add_argument("--version", action="store_true", help="Print version and exit.")

@@ -1,4 +1,4 @@
-# OSS Preflight Report
+# Repo Preflight Report
 
 - Repository path: `tests/fixtures/healthy-repo`
 - Status: **ready with notes**

@@ -5,7 +5,7 @@ from ..findings import ScanResult
 
 def render(result: ScanResult) -> str:
     lines = [
-        f"OSS Preflight: {result.root_display}",
+        f"Repo Preflight: {result.root_display}",
         "",
         f"Status: {result.status}",
         f"Score: {result.score}/100",

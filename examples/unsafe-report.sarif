@@ -156,8 +156,8 @@
       ],
       "tool": {
         "driver": {
-          "informationUri": "https://github.com/isaacstg/oss-preflight",
-          "name": "oss-preflight",
+          "informationUri": "https://github.com/isaacstg/repo-preflight",
+          "name": "repo-preflight",
           "rules": [
             {
               "help": {

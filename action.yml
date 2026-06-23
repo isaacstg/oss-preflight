@@ -1,5 +1,5 @@
-name: OSS Preflight
-description: Pre-publication safety checks for open source repositories.
+name: Repo Preflight
+description: Pre-publication safety checks for repositories.
 author: isaacstg
 
 inputs:
@@ -14,19 +14,19 @@ inputs:
   sarif-output:
     description: SARIF output path.
     required: false
-    default: "oss-preflight.sarif"
+    default: "repo-preflight.sarif"
 
 runs:
   using: composite
   steps:
-    - name: Run OSS Preflight
+    - name: Run Repo Preflight
       shell: bash
       run: |
-        PYTHONPATH="${{ github.action_path }}/src" python -m oss_preflight "${{ inputs.path }}" --format text --fail-on "${{ inputs.fail-on }}"
+        PYTHONPATH="${{ github.action_path }}/src" python -m repo_preflight "${{ inputs.path }}" --format text --fail-on "${{ inputs.fail-on }}"
     - name: Write SARIF report
       shell: bash
       run: |
-        PYTHONPATH="${{ github.action_path }}/src" python -m oss_preflight "${{ inputs.path }}" --format sarif --output "${{ inputs.sarif-output }}" --fail-on info || true
+        PYTHONPATH="${{ github.action_path }}/src" python -m repo_preflight "${{ inputs.path }}" --format sarif --output "${{ inputs.sarif-output }}" --fail-on info || true
     - name: Upload SARIF
       if: ${{ hashFiles(inputs.sarif-output) != '' }}
       uses: github/codeql-action/upload-sarif@v3

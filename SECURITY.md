@@ -9,4 +9,4 @@ For suspected security issues, contact the maintainer privately. Include:
 - impact summary
 - whether the issue may expose credentials or private repository data
 
-OSS Preflight reports secret-like values with short fingerprints and intentionally redacts the original value.
+Repo Preflight reports secret-like values with short fingerprints and intentionally redacts the original value.

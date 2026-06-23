@@ -5,7 +5,7 @@ from ..findings import ScanResult
 
 def render(result: ScanResult) -> str:
     lines = [
-        "# OSS Preflight Report",
+        "# Repo Preflight Report",
         "",
         f"- Repository path: `{result.root_display}`",
         f"- Status: **{result.status}**",

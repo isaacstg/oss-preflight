@@ -1,6 +1,6 @@
 # Checks
 
-OSS Preflight groups findings into practical repository-readiness areas.
+Repo Preflight groups findings into practical repository-readiness areas.
 
 ## Secret hygiene
 
@@ -39,7 +39,7 @@ Values are never printed in full. Reports include a short SHA-256 fingerprint pr
 
 ## Configuration
 
-OSS Preflight reads `.oss-preflight.yml` from the scanned repository root when present.
+Repo Preflight reads `.repo-preflight.yml` from the scanned repository root when present.
 
 Supported keys:
 

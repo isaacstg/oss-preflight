@@ -18,7 +18,7 @@ Useful improvements that make the project more predictable for contributors.
 
 ## Secret Rotation
 
-When OSS Preflight flags a likely credential:
+When Repo Preflight flags a likely credential:
 
 1. Revoke or rotate the credential at the provider.
 2. Remove the value from the repository.

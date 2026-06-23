@@ -25,4 +25,4 @@ jobs:
       - name: Run tests
         run: PYTHONPATH=src python tests/run_tests.py
       - name: Scan this repository
-        run: PYTHONPATH=src python -m oss_preflight . --fail-on critical
+        run: PYTHONPATH=src python -m repo_preflight . --fail-on critical

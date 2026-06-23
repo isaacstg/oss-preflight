@@ -9,7 +9,7 @@ def render(result: ScanResult) -> str:
     return (
         json.dumps(
             {
-                "root": str(result.root),
+                "root": result.root_display,
                 "status": result.status,
                 "score": result.score,
                 "files_scanned": result.files_scanned,

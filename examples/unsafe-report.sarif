@@ -1,0 +1,258 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "runs": [
+    {
+      "results": [
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "."
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "License is missing: Without a license, users do not have clear permission to use or contribute to the project."
+          },
+          "ruleId": "repo.license_missing"
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/ci.yml"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Workflow grants write-all permissions: write-all gives the workflow broad repository permissions."
+          },
+          "ruleId": "actions.write_all_permissions"
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/ci.yml"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Workflow uses pull_request_target: pull_request_target can expose privileged tokens to untrusted pull request code if used carelessly."
+          },
+          "ruleId": "actions.pull_request_target"
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "."
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Security policy is missing: A security policy tells users how to report vulnerabilities safely."
+          },
+          "ruleId": "repo.security_policy_missing"
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "."
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": ".gitignore is missing: Repositories without .gitignore are more likely to publish local caches, build outputs, or secrets."
+          },
+          "ruleId": "repo.gitignore_missing"
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/ci.yml"
+                },
+                "region": {
+                  "startLine": 13
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Action uses a mutable ref: Action reference @main can change without review."
+          },
+          "ruleId": "actions.mutable_action_ref"
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "app.py"
+                },
+                "region": {
+                  "startLine": 4
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "pickle.load is used: Loading pickle data can execute code if the file is untrusted."
+          },
+          "ruleId": "python.pickle_load"
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "."
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Contributing guide is missing: A short contribution guide reduces friction for bug reports and pull requests."
+          },
+          "ruleId": "repo.contributing_missing"
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "requirements.txt"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Unpinned Python requirements: 2 requirements are not pinned, which can make installs less reproducible."
+          },
+          "ruleId": "python.unpinned_requirements"
+        }
+      ],
+      "tool": {
+        "driver": {
+          "informationUri": "https://github.com/isaacstg/oss-preflight",
+          "name": "oss-preflight",
+          "rules": [
+            {
+              "help": {
+                "text": "Add an OSI-approved license such as MIT, Apache-2.0, or BSD-3-Clause."
+              },
+              "id": "repo.license_missing",
+              "name": "License is missing",
+              "shortDescription": {
+                "text": "License is missing"
+              }
+            },
+            {
+              "help": {
+                "text": "Use least-privilege permissions, usually `contents: read` by default."
+              },
+              "id": "actions.write_all_permissions",
+              "name": "Workflow grants write-all permissions",
+              "shortDescription": {
+                "text": "Workflow grants write-all permissions"
+              }
+            },
+            {
+              "help": {
+                "text": "Use pull_request when possible, or isolate checkout and script execution carefully."
+              },
+              "id": "actions.pull_request_target",
+              "name": "Workflow uses pull_request_target",
+              "shortDescription": {
+                "text": "Workflow uses pull_request_target"
+              }
+            },
+            {
+              "help": {
+                "text": "Add SECURITY.md with a private reporting path and supported versions."
+              },
+              "id": "repo.security_policy_missing",
+              "name": "Security policy is missing",
+              "shortDescription": {
+                "text": "Security policy is missing"
+              }
+            },
+            {
+              "help": {
+                "text": "Add .gitignore for local environments, caches, build outputs, and secret files."
+              },
+              "id": "repo.gitignore_missing",
+              "name": ".gitignore is missing",
+              "shortDescription": {
+                "text": ".gitignore is missing"
+              }
+            },
+            {
+              "help": {
+                "text": "Pin actions to a version tag or immutable commit SHA."
+              },
+              "id": "actions.mutable_action_ref",
+              "name": "Action uses a mutable ref",
+              "shortDescription": {
+                "text": "Action uses a mutable ref"
+              }
+            },
+            {
+              "help": {
+                "text": "Load only trusted pickle files, or use a safer serialization format when possible."
+              },
+              "id": "python.pickle_load",
+              "name": "pickle.load is used",
+              "shortDescription": {
+                "text": "pickle.load is used"
+              }
+            },
+            {
+              "help": {
+                "text": "Add CONTRIBUTING.md with setup, tests, and expected PR style."
+              },
+              "id": "repo.contributing_missing",
+              "name": "Contributing guide is missing",
+              "shortDescription": {
+                "text": "Contributing guide is missing"
+              }
+            },
+            {
+              "help": {
+                "text": "Pin runtime dependencies or document why flexible ranges are intentional."
+              },
+              "id": "python.unpinned_requirements",
+              "name": "Unpinned Python requirements",
+              "shortDescription": {
+                "text": "Unpinned Python requirements"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "version": "2.1.0"
+}

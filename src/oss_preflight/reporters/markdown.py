@@ -7,7 +7,7 @@ def render(result: ScanResult) -> str:
     lines = [
         "# OSS Preflight Report",
         "",
-        f"- Repository path: `{result.root}`",
+        f"- Repository path: `{result.root_display}`",
         f"- Status: **{result.status}**",
         f"- Score: **{result.score}/100**",
         f"- Files scanned: `{result.files_scanned}`",

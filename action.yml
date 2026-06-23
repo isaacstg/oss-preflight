@@ -1,0 +1,34 @@
+name: OSS Preflight
+description: Pre-publication safety checks for open source repositories.
+author: isaacstg
+
+inputs:
+  path:
+    description: Repository path to scan.
+    required: false
+    default: "."
+  fail-on:
+    description: Fail when this severity or higher is found.
+    required: false
+    default: "critical"
+  sarif-output:
+    description: SARIF output path.
+    required: false
+    default: "oss-preflight.sarif"
+
+runs:
+  using: composite
+  steps:
+    - name: Run OSS Preflight
+      shell: bash
+      run: |
+        PYTHONPATH="${{ github.action_path }}/src" python -m oss_preflight "${{ inputs.path }}" --format text --fail-on "${{ inputs.fail-on }}"
+    - name: Write SARIF report
+      shell: bash
+      run: |
+        PYTHONPATH="${{ github.action_path }}/src" python -m oss_preflight "${{ inputs.path }}" --format sarif --output "${{ inputs.sarif-output }}" --fail-on info || true
+    - name: Upload SARIF
+      if: ${{ hashFiles(inputs.sarif-output) != '' }}
+      uses: github/codeql-action/upload-sarif@v3
+      with:
+        sarif_file: ${{ inputs.sarif-output }}

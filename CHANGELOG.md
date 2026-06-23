@@ -1,0 +1,11 @@
+# Changelog
+
+## v0.1.0
+
+- Add local repository scanner.
+- Add secret-file, token-pattern, and high-entropy assignment checks.
+- Add repository readiness checks for license, README, security policy, contributing guide, `.gitignore`, and CI.
+- Add GitHub Actions safety checks.
+- Add Python hygiene and large-file checks.
+- Add text, Markdown, JSON, and SARIF reporters.
+- Add GitHub Action wrapper.

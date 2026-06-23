@@ -1,0 +1,38 @@
+# Checks
+
+OSS Preflight groups findings into practical repository-readiness areas.
+
+## Secret hygiene
+
+- sensitive filenames such as `.env`, `.npmrc`, `.pypirc`, and private SSH keys
+- common token patterns
+- high-entropy values assigned to sensitive variable names
+
+Values are never printed in full. Reports include a short SHA-256 fingerprint prefix.
+
+## Repository hygiene
+
+- missing README
+- missing license
+- missing security policy
+- missing contributing guide
+- missing `.gitignore`
+- missing CI workflow
+
+## GitHub Actions safety
+
+- `permissions: write-all`
+- missing explicit permissions
+- `pull_request_target`
+- mutable action references such as `@main`, `@master`, or `@latest`
+
+## Python hygiene
+
+- unpinned `requirements.txt` entries
+- `pickle.load`
+- `eval` and `exec`
+
+## File hygiene
+
+- large tracked files
+- notebooks with saved outputs

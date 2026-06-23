@@ -1,0 +1,8 @@
+# Project-local scanner settings.
+#
+# The unsafe fixture intentionally contains risky patterns so tests can verify
+# reporting behavior. Excluding it keeps the repository's own preflight score
+# focused on publishable project files.
+exclude:
+  - tests/fixtures/unsafe-repo/*
+  - tests/fixtures/unsafe-repo/**/*

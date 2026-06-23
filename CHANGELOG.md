@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.2.0
+
+- Add `.oss-preflight.yml` support for excluding paths and ignoring documented checks.
+- Add project-local config to exclude intentional unsafe fixtures from self-scans.
+
 ## v0.1.1
 
 - Add committed example reports for healthy and unsafe fixtures.

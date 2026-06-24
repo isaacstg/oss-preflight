@@ -54,6 +54,14 @@ ignore_checks:
   - files.notebook_outputs
 ```
 
+Run opt-in GitHub metadata checks for a public repository:
+
+```bash
+PYTHONPATH=src python -m repo_preflight --repo isaacstg/repo-preflight
+```
+
+Remote checks inspect public GitHub metadata such as description, license detection, topics, releases, archived/private state, and security policy files. If `GITHUB_TOKEN` is set, Repo Preflight uses it for authenticated API requests and higher rate limits.
+
 ## GitHub Action
 
 ```yaml

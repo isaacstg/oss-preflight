@@ -32,12 +32,14 @@ class Finding:
 
 @dataclass(frozen=True)
 class ScanResult:
-    root: Path
+    root: Path | str
     findings: tuple[Finding, ...]
     files_scanned: int
 
     @property
     def root_display(self) -> str:
+        if isinstance(self.root, str):
+            return self.root
         try:
             return self.root.relative_to(Path.cwd()).as_posix()
         except ValueError:

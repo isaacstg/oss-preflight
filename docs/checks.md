@@ -53,3 +53,22 @@ ignore_checks:
 ```
 
 Use config sparingly. It is intended for documented fixtures, generated outputs, and known false positives.
+
+## Remote GitHub Metadata
+
+Remote checks are opt-in:
+
+```bash
+repo-preflight --repo owner/name
+```
+
+They inspect public GitHub API metadata for:
+
+- missing description
+- archived or private state
+- missing detected license
+- sparse topics
+- missing releases
+- missing `SECURITY.md`
+
+Set `GITHUB_TOKEN` to use authenticated requests and avoid low unauthenticated rate limits.

@@ -7,6 +7,8 @@ from pathlib import Path
 
 from repo_preflight.cli import main
 from repo_preflight.config import load_config
+from repo_preflight.github_remote import parse_repo
+from repo_preflight.github_remote import scan_github_repo
 from repo_preflight.reporters import json_report, sarif
 from repo_preflight.scanner import scan
 
@@ -80,6 +82,60 @@ def test_config_excludes_paths():
         assert "python.pickle_load" not in ids
 
 
+class FakeGitHubClient:
+    def __init__(self, responses):
+        self.responses = responses
+
+    def get_json(self, path):
+        return self.responses.get(path)
+
+
+def test_parse_repo_accepts_url_and_short_name():
+    assert parse_repo("isaacstg/repo-preflight") == ("isaacstg", "repo-preflight")
+    assert parse_repo("https://github.com/isaacstg/repo-preflight") == ("isaacstg", "repo-preflight")
+
+
+def test_remote_github_metadata_reports_missing_fields():
+    client = FakeGitHubClient(
+        {
+            "/repos/example/project": {
+                "description": "",
+                "archived": False,
+                "private": False,
+                "license": None,
+            },
+            "/repos/example/project/topics": {"names": []},
+            "/repos/example/project/releases?per_page=1": [],
+            "/repos/example/project/contents/SECURITY.md": None,
+            "/repos/example/project/contents/.github/SECURITY.md": None,
+        }
+    )
+    result = scan_github_repo("example/project", client=client)
+    ids = {finding.check_id for finding in result.findings}
+    assert "github.description_missing" in ids
+    assert "github.license_missing" in ids
+    assert "github.releases_missing" in ids
+    assert "github.security_policy_missing" in ids
+
+
+def test_remote_github_metadata_accepts_healthy_repo():
+    client = FakeGitHubClient(
+        {
+            "/repos/example/project": {
+                "description": "Useful project",
+                "archived": False,
+                "private": False,
+                "license": {"key": "mit"},
+            },
+            "/repos/example/project/topics": {"names": ["security", "cli", "maintainers"]},
+            "/repos/example/project/releases?per_page=1": [{"tag_name": "v1.0.0"}],
+            "/repos/example/project/contents/SECURITY.md": {"name": "SECURITY.md"},
+        }
+    )
+    result = scan_github_repo("example/project", client=client)
+    assert result.findings == ()
+
+
 if __name__ == "__main__":
     test_unsafe_fixture_reports_critical_findings()
     test_healthy_fixture_has_no_high_or_critical_findings()
@@ -87,4 +143,7 @@ if __name__ == "__main__":
     test_sarif_report_is_parseable()
     test_cli_writes_markdown_report()
     test_config_excludes_paths()
+    test_parse_repo_accepts_url_and_short_name()
+    test_remote_github_metadata_reports_missing_fields()
+    test_remote_github_metadata_accepts_healthy_repo()
     print("ok")

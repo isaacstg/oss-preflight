@@ -6,6 +6,7 @@ from pathlib import Path
 from . import __version__
 from .config import load_config
 from .findings import SEVERITY_ORDER
+from .github_remote import scan_github_repo
 from .reporters import json_report, markdown, sarif, text
 from .scanner import scan
 
@@ -20,6 +21,7 @@ REPORTERS = {
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="repo-preflight", description="Run pre-publication safety checks for a repository.")
     parser.add_argument("path", nargs="?", default=".", type=Path, help="Repository path to scan.")
+    parser.add_argument("--repo", help="Run opt-in GitHub metadata checks for owner/name or a GitHub repository URL.")
     parser.add_argument("--format", choices=sorted(REPORTERS), default="text", help="Output format.")
     parser.add_argument("--output", type=Path, help="Write report to a file instead of stdout.")
     parser.add_argument("--config", type=Path, help="Optional .repo-preflight.yml config path.")
@@ -35,8 +37,11 @@ def main(argv: list[str] | None = None) -> int:
         print(__version__)
         return 0
 
-    config = load_config(args.path.resolve(), args.config, max_file_bytes=args.max_file_bytes)
-    result = scan(args.path, config)
+    if args.repo:
+        result = scan_github_repo(args.repo)
+    else:
+        config = load_config(args.path.resolve(), args.config, max_file_bytes=args.max_file_bytes)
+        result = scan(args.path, config)
     rendered = REPORTERS[args.format](result)
     if args.output:
         args.output.write_text(rendered, encoding="utf-8")

@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.4.0
+
+- Add opt-in remote GitHub metadata checks through `--repo owner/name`.
+- Check description, archived/private state, detected license, topics, releases, and security policy files.
+- Use `GITHUB_TOKEN` when present for authenticated GitHub API requests.
+
 ## v0.3.0
 
 - Rename project, package, CLI, config file, and action branding to Repo Preflight.
